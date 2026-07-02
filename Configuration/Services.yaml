@@ -1,0 +1,14 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  GTN\FemanagerFriendlycaptcha\:
+    resource: '../Classes/*'
+
+  GTN\FemanagerFriendlycaptcha\EventListener\FriendlyCaptchaFemanagerListener:
+    tags:
+      - name: event.listener
+        identifier: 'femanager-friendlycaptcha-before-user-create'
+        event: In2code\Femanager\Event\BeforeUserCreateEvent

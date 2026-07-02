@@ -1,0 +1,19 @@
+{namespace friendlycaptcha=StudioMitte\FriendlyCaptcha\ViewHelpers}
+
+<f:variable name="captchaConfiguration" value="{friendlycaptcha:configuration()}" />
+
+<f:if condition="{captchaConfiguration.enabled}">
+	<f:asset.script
+		identifier="friendlycaptcha"
+		src="{captchaConfiguration.jsPath}"
+		async="1"
+		defer="1" />
+	<div class="mt-3">
+		<div class="frc-captcha"
+			data-sitekey="{captchaConfiguration.siteKey}"
+			<f:if condition="{captchaConfiguration.useEuPuzzleEndpoint}">
+				data-api-endpoint="eu"
+			</f:if>>
+		</div>
+	</div>
+</f:if>

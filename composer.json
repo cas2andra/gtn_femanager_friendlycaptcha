@@ -1,0 +1,14 @@
+{
+  "name": "gtn/gtn-femanager-friendlycaptcha",
+  "type": "typo3-cms-extension",
+  "autoload": {
+	"psr-4": {
+	  "GTN\\FemanagerFriendlycaptcha\\": "Classes/"
+	}
+  },
+  "extra": {
+	"typo3/cms": {
+	  "extension-key": "gtn_femanager_friendlycaptcha"
+	}
+  }
+}
