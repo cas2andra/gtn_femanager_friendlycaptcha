@@ -1,0 +1,5 @@
+# cat=FriendlyCaptcha; type=string; label=FriendlyCaptcha Site Secret Key
+siteSecretKey =
+
+# cat=FriendlyCaptcha; type=string; label=FriendlyCaptcha Verify URL
+verifyUrl = https://global.frcapi.com/api/v2/captcha/siteverify

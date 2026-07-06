@@ -5,3 +5,11 @@ plugin.tx_femanager {
 		}
 	}
 }
+
+plugin.tx_felogin_login {
+  view {
+	partialRootPaths {
+	  200 = EXT:gtn_femanager_friendlycaptcha/Resources/Private/Partials/
+	}
+  }
+}
