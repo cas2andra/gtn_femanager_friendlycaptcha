@@ -1,14 +1,22 @@
 {
-  "name": "gtn/gtn-femanager-friendlycaptcha",
+  "name": "gtn/gtn-friendlycaptcha",
+  "description": "Friendly Captcha v1 for TYPO3 13.4 and Powermail 13.3",
   "type": "typo3-cms-extension",
+  "version": "0.3.0",
+  "require": {
+    "php": "^8.2",
+    "typo3/cms-core": "^13.4",
+    "typo3/cms-extbase": "^13.4",
+    "in2code/powermail": "~13.3.0"
+  },
   "autoload": {
-	"psr-4": {
-	  "GTN\\FemanagerFriendlycaptcha\\": "Classes/"
-	}
+    "psr-4": {
+      "Gtn\\GtnFriendlyCaptcha\\": "Classes/"
+    }
   },
   "extra": {
-	"typo3/cms": {
-	  "extension-key": "gtn_femanager_friendlycaptcha"
-	}
+    "typo3/cms": {
+      "extension-key": "gtn_friendlycaptcha"
+    }
   }
 }

@@ -1,9 +1,12 @@
 <?php
 
-defined('TYPO3') or die();
+defined('TYPO3') || die();
 
+/**
+ * Include Static TypoScript
+ */
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addStaticFile(
-	'gtn_femanager_friendlycaptcha',
-	'Configuration/TypoScript',
-	'GTN - femanager FriendlyCaptcha'
+    'gtn_friendlycaptcha',
+    'Configuration/TypoScript',
+    'GTN friendly capcha configuration (after Powermail Template)'
 );

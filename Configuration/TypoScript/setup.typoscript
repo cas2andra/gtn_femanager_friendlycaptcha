@@ -1,15 +1,56 @@
-plugin.tx_femanager {
+
+plugin.gtn_friendlycaptcha.settings {
+	apiKey = {$plugin.gtn_friendlycaptcha.apiKey}
+	siteKey = {$plugin.gtn_friendlycaptcha.siteKey}
+}
+
+# Add new Field into powermail
+plugin.tx_powermail {
 	view {
+		templateRootPaths {
+		}
 		partialRootPaths {
-			200 = EXT:gtn_femanager_friendlycaptcha/Resources/Private/Partials/
+			14394 = EXT:gtn_friendlycaptcha/Resources/Private/Partials/
+		}
+		layoutRootPaths {
 		}
 	}
 }
 
-plugin.tx_felogin_login {
-  view {
-	partialRootPaths {
-	  200 = EXT:gtn_femanager_friendlycaptcha/Resources/Private/Partials/
+
+# Add new Validation into powermail
+plugin.tx_powermail {
+	settings.setup {
+
+		excludeFromPowermailAllMarker {
+			confirmationPage {
+				excludeFromFieldTypes := addToList(gtnFriendlyCaptcha)
+			}
+			submitPage {
+				excludeFromFieldTypes := addToList(gtnFriendlyCaptcha)
+			}
+			optinMail {
+				excludeFromFieldTypes := addToList(gtnFriendlyCaptcha)
+			}
+			receiverMail {
+				excludeFromFieldTypes := addToList(gtnFriendlyCaptcha)
+			}
+			senderMail {
+				excludeFromFieldTypes := addToList(gtnFriendlyCaptcha)
+			}
+		}
+
 	}
-  }
+
 }
+
+# for shorter using
+lib.gtnfriendlycaptchaSiteKey = TEXT
+#lib.gtnfriendlycaptchaSiteKey.value < plugin.tx_powermail.settings.setup.validators.14394.config.siteKey
+#lib.gtnfriendlycaptchaSiteKey.value < plugin.tx_powermail.settings.setup.validation.customValidation.14394.config.siteKey
+#lib.gtnfriendlycaptchaSiteKey.value < plugin.gtn_friendlycaptcha.settings.siteKey
+lib.gtnfriendlycaptchaSiteKey.value = {$plugin.gtn_friendlycaptcha.siteKey}
+
+# for getting current language code
+lib.gtnfriendlycaptchaLangCode = USER
+lib.gtnfriendlycaptchaLangCode.userFunc = Gtn\GtnFriendlyCaptcha\LanguageCode->get

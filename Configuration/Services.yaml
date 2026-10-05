@@ -4,11 +4,8 @@ services:
     autoconfigure: true
     public: false
 
-  GTN\FemanagerFriendlycaptcha\:
-    resource: '../Classes/*'
-
-  GTN\FemanagerFriendlycaptcha\EventListener\FriendlyCaptchaFemanagerListener:
+  Gtn\GtnFriendlyCaptcha\EventListeners\GtnFriendlyCaptchaValidator:
     tags:
       - name: event.listener
-        identifier: 'femanager-friendlycaptcha-before-user-create'
-        event: In2code\Femanager\Event\BeforeUserCreateEvent
+        identifier: 'gtn-friendlycaptcha/captchavalidator'
+        event: In2code\Powermail\Events\CustomValidatorEvent

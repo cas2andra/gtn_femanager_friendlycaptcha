@@ -1,0 +1,7 @@
+
+plugin.gtn_friendlycaptcha {
+    apiKey = XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+    # from Application page
+    siteKey = YYYYYYYYYYY
+}
